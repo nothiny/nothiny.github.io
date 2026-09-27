@@ -155,7 +155,19 @@
             try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { }
             document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
             render();
+            // Keep the giscus comment iframe on the same theme (see post.html).
+            if (window.syncGiscusTheme) { window.syncGiscusTheme(); }
         });
+        // Follow OS changes only when the visitor has not picked a theme manually.
+        if (window.matchMedia) {
+            try {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                    if (storedTheme()) return;
+                    render();
+                    if (window.syncGiscusTheme) { window.syncGiscusTheme(); }
+                });
+            } catch (e) { }
+        }
         render();
     })();
 </script>

@@ -124,4 +124,8 @@ giscus:
   emit_metadata: 0
   input_position: bottom
   lang: zh-CN
-  theme: preferred_color_scheme
+  # giscus theme is kept in sync with the site's dark / light toggle
+  # (see _layouts/post.html and _includes/footer.html).
+  theme_light: light
+  # transparent so the card uses the site's own --bg-elevated color
+  theme_dark: transparent_dark

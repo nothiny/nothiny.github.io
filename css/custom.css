@@ -158,7 +158,23 @@ footer .copyright a { color: var(--brand); }
 #tag_cloud .tag-button--all { color: var(--brand) !important; }
 
 /* ---- Giscus comments container ---- */
-#giscus-thread .giscus { border-color: var(--border); background: var(--bg-elevated); }
+/* Must match the specificity of less/highlight.less (.comment-area #giscus-thread .giscus),
+   otherwise its hardcoded `background:#fff` wins and shows as a white box in dark mode. */
+.comment-area { border-top-color: var(--border); }
+.comment-area .comment-title { color: var(--fg); }
+.comment-area #giscus-thread .giscus {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  /* Clip the (otherwise square) iframe to the rounded card so no corner
+     or bottom strip of the iframe canvas peeks out. */
+  overflow: hidden;
+}
+.comment-area #giscus-thread .giscus iframe {
+  /* inline iframes leave a baseline descender gap under them */
+  display: block;
+  width: 100%;
+}
 
 /* ---- Social link buttons (footer & sidebar) ---- */
 .fa-stack .fa-circle {
