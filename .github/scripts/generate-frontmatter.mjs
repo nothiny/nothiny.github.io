@@ -62,6 +62,7 @@ const GENERATED_MARKER = '# @generated';
 
 // Keyword heuristics for offline fallback tags when DEEPSEEK_API_KEY is unset.
 const KEYWORD_TAGS = [
+  [/年终总结|年度总结|总结|复盘/i, '总结'],
   [/\b(cuda|triton|cutlass|ptx|warp|tensor core)\b/i, 'cuda'],
   [/\b(flash\s*attention|paged\s*attention|attention|mla|gqa|mqa)\b/i, 'attention'],
   [/\b(kv\s*cache|hicache|prefix\s*cache|radix)\b/i, 'kv cache'],
@@ -74,6 +75,7 @@ const KEYWORD_TAGS = [
   [/\b(python|pytorch|torch)\b/i, 'python'],
   [/\b(agent|mcp|tool\s*call|harness)\b/i, 'agent'],
   [/\b(paper|arxiv|transformer)\b|论文/i, 'paper-reading'],
+  [/徒步|爬山|旅行|游记|拍照|相机|摄影/i, '生活'],
 ];
 
 function sha256(s) {
@@ -274,15 +276,21 @@ function pickCoverImage(key) {
 }
 
 export function inferFallbackTags(title, body) {
-  const sample = `${title}\n${body.slice(0, 4000)}`;
   const found = [];
+  // Prioritize tags matched directly in the title
+  for (const [re, tag] of KEYWORD_TAGS) {
+    if (re.test(title) && !found.includes(tag)) {
+      found.push(tag);
+    }
+  }
+  const sample = body.slice(0, 4000);
   for (const [re, tag] of KEYWORD_TAGS) {
     if (re.test(sample) && !found.includes(tag)) {
       found.push(tag);
-      if (found.length >= 4) break;
+      if (found.length >= 3) break;
     }
   }
-  return found.length ? found : ['随笔'];
+  return found.length ? found.slice(0, 3) : ['随笔'];
 }
 
 export function inferFallbackSubtitle(body) {
