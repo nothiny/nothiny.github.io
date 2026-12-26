@@ -79,7 +79,7 @@ google_adsense_slot:
 
 # Sidebar settings
 sidebar: true # whether or not using Sidebar.
-sidebar-about-description: "for循环等不到return <br> while循环没有尽头 <br> 所以break打破循环 <br> 不要执着于continue"
+sidebar-about-description: "一边赶路，一边记下路牌。"
 sidebar-avatar: /img/avatar.jpg # use absolute URL, seeing it's used in both `/` and `/about/`
 
 defaults:

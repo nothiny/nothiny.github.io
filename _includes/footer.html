@@ -17,22 +17,22 @@
 </footer>
 
 <!-- jQuery -->
-<script src="{{ "/js/jquery.min.js " | prepend: site.baseurl }}" defer></script>
+<script src="{{ "/js/jquery.min.js" | prepend: site.baseurl }}" defer></script>
 
 <!-- Bootstrap Core JavaScript -->
 <!-- Currently, only navbar scroll-down effect at desktop still depends on this -->
-<script src="{{ "/js/bootstrap.min.js " | prepend: site.baseurl }}" defer></script>
+<script src="{{ "/js/bootstrap.min.js" | prepend: site.baseurl }}" defer></script>
 
 <!-- Custom Theme JavaScript -->
-<script src="{{ "/js/hux-blog.min.js " | prepend: site.baseurl }}" defer></script>
+<script src="{{ "/js/hux-blog.min.js" | prepend: site.baseurl }}" defer></script>
 
 <!-- Simple Jekyll Search -->
 <script src="{{ "/js/simple-jekyll-search.min.js" | prepend: site.baseurl }}" defer></script>
 
 <!-- Service Worker -->
 {% if site.service-worker %}
-<script src="{{ "/js/snackbar.js " | prepend: site.baseurl }}" defer></script>
-<script src="{{ "/js/sw-registration.js " | prepend: site.baseurl }}" defer></script>
+<script src="{{ "/js/snackbar.js" | prepend: site.baseurl }}" defer></script>
+<script src="{{ "/js/sw-registration.js" | prepend: site.baseurl }}" defer></script>
 {% endif %}
 
 <!-- async load function -->
@@ -101,7 +101,7 @@
         })
     });
 </script>
-<script src='{{ "/js/archive.js " | prepend: site.baseurl }}' defer></script>
+<script src='{{ "/js/archive.js" | prepend: site.baseurl }}' defer></script>
 {% endif %}
 
 <!--fastClick.js (self-hosted) -->
@@ -242,6 +242,10 @@
             l = $('<li class="' + n + '_nav"></li>').append(c);
             $(selector).append(l);
         });
+        if ($(selector).children().length === 0) {
+            $('.catalog-container').hide();
+            return false;
+        }
         return true;
     }
 
@@ -373,21 +377,36 @@
         var $searchInput = $('#search-input');
         var $body = $('body');
 
+        function openSearch() {
+            $searchPage.addClass('search-active');
+            $body.addClass('no-scroll');
+            setTimeout(function () {
+                $searchInput.focus();
+            }, 120);
+        }
+
+        function closeSearch() {
+            $searchPage.removeClass('search-active');
+            $body.removeClass('no-scroll');
+        }
+
         $searchOpen.on('click', function (e) {
             e.preventDefault();
-            $searchPage.toggleClass('search-active');
-            var prevClasses = $body.attr('class') || '';
-            setTimeout(function () {
-                $body.addClass('no-scroll');
-            }, 400)
-
             if ($searchPage.hasClass('search-active')) {
-                $searchClose.on('click', function (e) {
-                    e.preventDefault();
-                    $searchPage.removeClass('search-active');
-                    $body.attr('class', prevClasses);  // from closure 
-                });
-                $searchInput.focus();
+                closeSearch();
+            } else {
+                openSearch();
+            }
+        });
+
+        $searchClose.on('click', function (e) {
+            e.preventDefault();
+            closeSearch();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && $searchPage.hasClass('search-active')) {
+                closeSearch();
             }
         });
     });

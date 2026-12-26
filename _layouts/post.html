@@ -4,13 +4,17 @@ layout: default
 
 
 
+{% assign char_count = content | strip_html | strip_newlines | remove: ' ' | size %}
+{% assign read_mins = char_count | divided_by: 400 | round %}
+{% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+
 <!-- Post Header -->
-{% include intro-header.html type='post' %}
+{% include intro-header.html type='post' read_mins=read_mins %}
 
 <!-- Post Content -->
 <article>
     <div class="container">
-        <div class="row">
+        <div class="row post-layout-row">
 
     <!-- Post Container -->
             <div class="
@@ -25,12 +29,12 @@ layout: default
 
                 {% if page.tldr %}
                 <div class="post-tldr">
-                    <span class="post-tldr-label">🤖 TL;DR · DeepSeek 生成</span>
+                    <span class="post-tldr-label">TL;DR · 摘要</span>
                     <div class="post-tldr-content">{{ page.tldr | markdownify }}</div>
                 </div>
                 {% endif %}
 
-				{{ content }}
+				{{ content | replace: '<p>[toc]</p>', '' }}
 
                 <hr style="visibility: hidden;">
                 <ul class="pager">
@@ -132,13 +136,15 @@ layout: default
                 <div class="side-catalog">
                     <hr class="hidden-sm hidden-xs">
                     <h5>
-                        <a class="catalog-toggle" href="#">CATALOG</a>
+                        <a class="catalog-toggle" href="#">目录</a>
                     </h5>
                     <ul class="catalog-body"></ul>
                 </div>
             </div>
         {% endunless %}
+        </div>
 
+        <div class="row">
     <!-- Sidebar Container -->
             <div class="
                 col-lg-9 col-lg-offset-1

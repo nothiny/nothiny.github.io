@@ -19,7 +19,7 @@ https://github.com/kitian616/jekyll-TeXt-theme
 			<!-- Tags (as filter) -->
 			<div id='tag_cloud' class="tags tags-sup js-tags">
 				<a class="tag-button--all" data-encode="">
-					Show All
+					全部
 					<sup>{{site.posts.size}}</sup>
 				</a>
 
@@ -42,7 +42,6 @@ https://github.com/kitian616/jekyll-TeXt-theme
 				{%- assign _sorted_list = _sorted_list | sort: 'date' -%}
 				{%- assign _sorted_list = _sorted_list | reverse -%}
 
-
 				{%- for _article in _sorted_list -%}
 				{%- assign _tags = '' -%}
 				{%- for _tag in _article.tags -%}
@@ -59,26 +58,24 @@ https://github.com/kitian616/jekyll-TeXt-theme
 				{%- if _currentdate != _date -%}
 				{%- unless forloop.first -%}</section>{%- endunless -%}
 				<section>
-					<span class="fa listing-seperator">
+					<span class="listing-seperator">
 						<span class="tag-text">{{ _currentdate }}</span>
 					</span>
 					{%- assign _date = _currentdate -%}
-					{%- endif -%}
+				{%- endif -%}
 
-					<div class="post-preview item" data-tags="{{ _tags }}">
-						<a href="{{ _article.url | prepend: site.baseurl }}">
-							<h2 class="post-title">
-								{{ _article.title }}
-							</h2>
+					<div class="archive-item item" data-tags="{{ _tags }}">
+						<div class="archive-item-main">
+							<a class="archive-item-link" href="{{ _article.url | prepend: site.baseurl }}">
+								{{ _article.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+							</a>
 							{% if _article.subtitle %}
-							<h3 class="post-subtitle">
-								{{ _article.subtitle }}
-							</h3>
+							<div class="archive-item-sub">{{ _article.subtitle }}</div>
 							{% endif %}
-						</a>
-						<hr>
+						</div>
+						<span class="archive-item-date">{{ _article.date | date: "%m-%d" }}</span>
 					</div>
-					{%- if forloop.last -%}
+				{%- if forloop.last -%}
 				</section>{%- endif -%}
 				{% endfor %}
 			</div>

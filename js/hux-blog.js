@@ -62,9 +62,9 @@ $(document).ready(function() {
         $temp.remove();
     }
 
-    $('.highlighter-rouge .highlight, pre.highlight').each(function() {
+    $('.highlighter-rouge > .highlight, pre.highlight').each(function() {
         var $block = $(this);
-        if ($block.find('.copy-code-btn').length) {
+        if ($block.find('.copy-code-btn').length || $block.closest('.highlighter-rouge').find('.copy-code-btn').length) {
             return;
         }
 
@@ -115,8 +115,7 @@ jQuery(document).ready(function($) {
                 previousTop: 0
             },
             function() {
-                var currentTop = $(window).scrollTop(),
-                    $catalog = $('.side-catalog');
+                var currentTop = $(window).scrollTop();
 
                 //check if user is scrolling up by mouse or keyborad
                 if (currentTop < this.previousTop) {
@@ -132,15 +131,6 @@ jQuery(document).ready(function($) {
                     if (currentTop > headerHeight && !$('.navbar-custom').hasClass('is-fixed')) $('.navbar-custom').addClass('is-fixed');
                 }
                 this.previousTop = currentTop;
-
-
-                //adjust the appearance of side-catalog
-                $catalog.show()
-                if (currentTop > (bannerHeight + 41)) {
-                    $catalog.addClass('fixed')
-                } else {
-                    $catalog.removeClass('fixed')
-                }
             });
     }
 });

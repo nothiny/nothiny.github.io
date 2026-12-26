@@ -4,29 +4,47 @@ description: "「Don't Repeat Yourself. 为未来的自己存档解决方案。�
 ---
 
 {% for post in paginator.posts %}
+{% assign char_count = post.content | strip_html | strip_newlines | remove: ' ' | size %}
+{% assign read_mins = char_count | divided_by: 400 | round %}
+{% if read_mins < 1 %}{% assign read_mins = 1 %}{% endif %}
+{% assign raw_preview = post.content | split: '<div class="language-' | first | split: '<pre' | first %}
+{% assign clean_preview = raw_preview | newline_to_br | replace: '<br />', ' ' | replace: '<br>', ' ' | replace: '</p>', ' ' | replace: '</h1>', ' ' | replace: '</h2>', ' ' | replace: '</h3>', ' ' | replace: '</li>', ' ' | strip_html | remove: '[toc]' | remove_first: post.title | strip_newlines | strip %}
 <div class="post-preview">
     <a href="{{ post.url | prepend: site.baseurl }}">
         <h2 class="post-title">
-            {{ post.title }}
+            {{ post.title | markdownify | remove: '<p>' | remove: '</p>' | strip }}
         </h2>
         {% if post.subtitle %}
         <h3 class="post-subtitle">
             {{ post.subtitle }}
         </h3>
-        {% endif %}
+        {% elsif post.tldr %}
+        <div class="post-content-preview">
+            {{ post.tldr | strip_html | strip_newlines | strip | truncate: 160 }}
+        </div>
+        {% elsif clean_preview != "" %}
         <div class="post-content-preview">
             {% if post.lang == 'en' %}
-                {{ post.content | strip_html | truncate:300 }}
+                {{ clean_preview | truncate: 220 }}
             {% else %}
-                {{ post.content | strip_html | truncate:200 }}
+                {{ clean_preview | truncate: 150 }}
             {% endif %}
         </div>
+        {% endif %}
     </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
+    <div class="post-meta">
+        <span>{{ post.date | date: "%Y-%m-%d" }}</span>
+        <span>· 约 {{ read_mins }} 分钟阅读</span>
+        {% if post.tags and post.tags.size > 0 %}
+        <span class="post-meta-tags">
+            {% for tag in post.tags limit: 4 %}
+            <a class="post-meta-tag" href="{{ site.baseurl }}/archive/?tag={{ tag | url_encode }}">#{{ tag }}</a>
+            {% endfor %}
+        </span>
+        {% endif %}
+    </div>
 </div>
-<hr>
+{% unless forloop.last %}<hr>{% endunless %}
 {% endfor %}
 
 <!-- Pager -->
@@ -34,12 +52,12 @@ description: "「Don't Repeat Yourself. 为未来的自己存档解决方案。�
 <ul class="pager">
     {% if paginator.previous_page %}
     <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
+        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; 较新文章</a>
     </li>
     {% endif %}
     {% if paginator.next_page %}
     <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
+        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">更早文章 &rarr;</a>
     </li>
     {% endif %}
 </ul>

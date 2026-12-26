@@ -15,7 +15,7 @@ Install Ruby dependencies with `bundle install`. Use these commands from the rep
 
 ## Coding Style & Naming Conventions
 
-Use two-space YAML indentation and keep front matter at the top of every post. Name posts with a sortable date and lowercase slug, for example `_posts/2026-09-27-mini-harness.md`. Follow the surrounding Liquid, HTML, JavaScript, and LESS style rather than introducing a new formatter. Keep reusable markup in `_includes/` and page-specific structure in layouts. Preserve existing generated-file banners when editing compiled assets.
+Use two-space YAML indentation and keep front matter at the top of every post. Name posts with a sortable date and lowercase slug, for example `_posts/2026-09-16-mini-deepseek.md`. Follow the surrounding Liquid, HTML, JavaScript, and LESS style rather than introducing a new formatter. Keep reusable markup in `_includes/` and page-specific structure in layouts. Preserve existing generated-file banners when editing compiled assets.
 
 ## Testing Guidelines
 

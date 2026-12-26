@@ -1,15 +1,15 @@
 <!-- Search -->
 <div class="search-page">
   <div class="search-icon-close-container">
-    <span class="search-icon-close">
-      <i class="fa fa-chevron-down"></i>
+    <span class="search-icon-close" role="button" aria-label="关闭搜索" title="关闭 (Esc)">
+      <i class="fa fa-times"></i>
     </span>
   </div>
   <div class="search-main container">
     <div class="row">
       <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-        <form></form>
-        <input type="text" id="search-input" placeholder="$ grep...">
+        <form onsubmit="return false;">
+          <input type="text" id="search-input" placeholder="$ grep..." autocomplete="off">
         </form>
         <div id="search-results" class="mini-post-list"></div>
       </div>
