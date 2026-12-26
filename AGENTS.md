@@ -27,4 +27,4 @@ Recent commits use short, imperative descriptions such as `add mini-deepseek pos
 
 ## Content and Configuration Notes
 
-Posts may use `mermaid: true`, and the repository-wide defaults already enable post layouts, catalogs, MathJax, and Mermaid. Put post images under `img/in-posts/` when they belong to a specific article, and use repository-relative paths so local and deployed builds resolve them consistently.
+Raw Markdown files dropped into `_posts/` without `YYYY-MM-DD-` prefixes or YAML front matter are automatically normalized during CI by `.github/scripts/generate-frontmatter.mjs` (deriving stable git-added dates, extracting and deduplicating leading `# Title`, stripping `[toc]`, and filling missing front matter fields) and `.github/scripts/rewrite-image-urls.mjs` (copying images from `_posts/` to `img/in-posts/`, resolving Obsidian `![[...]]` and relative paths). Posts may use `mermaid: true`, and the repository-wide defaults already enable post layouts, catalogs, MathJax, and Mermaid.
